@@ -7,7 +7,9 @@ def test_coautoria_do_claude():
 
 
 def test_assinatura_generated_with():
-    assert signals.match_message("feat\n\n🤖 Generated with [Claude Code](https://claude.com)")[0][0] == "Claude"
+    assert (
+        signals.match_message("feat\n\n🤖 Generated with [Claude Code](https://claude.com)")[0][0] == "Claude"
+    )
 
 
 def test_mensagem_comum_nao_gera_rastro():

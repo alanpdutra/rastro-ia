@@ -23,9 +23,16 @@ class Repo:
     web_url: str
     disabled: bool = False
 
+    def commit_url(self, sha: str) -> str:
+        return f"{self.web_url}/commit/{sha}" if self.web_url else ""
+
 
 class AzureDevOps:
-    def __init__(self, organization: str, project: str, pat: str, base_url: str = "https://dev.azure.com"):
+    def __init__(
+        self, organization: str, project: str, pat: str, base_url: str = "https://dev.azure.com"
+    ) -> None:
+        if urllib.parse.urlsplit(base_url).scheme not in {"https", "http"}:
+            raise ValueError(f"URL base inválida: {base_url}")
         self.organization = organization
         self.project = project
         self.base = f"{base_url.rstrip('/')}/{urllib.parse.quote(organization)}/{urllib.parse.quote(project)}"
@@ -34,12 +41,19 @@ class AzureDevOps:
 
     def repositories(self) -> list[Repo]:
         url = f"{self.base}/_apis/git/repositories?api-version=7.1"
-        request = urllib.request.Request(url, headers={
-            "Authorization": self.auth_header.split(": ", 1)[1], "Accept": "application/json"})
-        with urllib.request.urlopen(request, timeout=60) as response:
+        request = urllib.request.Request(  # noqa: S310 - esquema validado no __init__
+            url,
+            headers={
+                "Authorization": self.auth_header.split(": ", 1)[1],
+                "Accept": "application/json",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310
             data = json.load(response)
-        repos = [Repo(r["name"], r["remoteUrl"], r.get("webUrl", ""), r.get("isDisabled", False))
-                 for r in data.get("value", [])]
+        repos = [
+            Repo(r["name"], r["remoteUrl"], r.get("webUrl", ""), r.get("isDisabled", False))
+            for r in data.get("value", [])
+        ]
         return sorted(repos, key=lambda r: r.name.lower())
 
     def sync(self, repo: Repo, cache: Path) -> Path:
@@ -50,7 +64,15 @@ class AzureDevOps:
             cmd = ["git", *header, "-C", str(target), "remote", "update", "--prune"]
         else:
             cache.mkdir(parents=True, exist_ok=True)
-            cmd = ["git", *header, "clone", "--mirror", "--quiet", _without_user(repo.remote_url), str(target)]
+            cmd = [
+                "git",
+                *header,
+                "clone",
+                "--mirror",
+                "--quiet",
+                _without_user(repo.remote_url),
+                str(target),
+            ]
         subprocess.run(cmd, check=True, capture_output=True, text=True)
         return target
 

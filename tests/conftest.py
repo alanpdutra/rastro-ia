@@ -12,12 +12,18 @@ class Repo:
         self.git("init", "-q", "-b", "main")
 
     def git(self, *args, env=None):
-        full_env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null",
-                    "GIT_AUTHOR_NAME": "Pessoa Dev", "GIT_AUTHOR_EMAIL": "dev@exemplo.com",
-                    "GIT_COMMITTER_NAME": "Pessoa Dev", "GIT_COMMITTER_EMAIL": "dev@exemplo.com",
-                    **(env or {})}
-        return subprocess.run(["git", "-C", str(self.path), *args], check=True,
-                              capture_output=True, text=True, env=full_env).stdout
+        full_env = {
+            **os.environ,
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_AUTHOR_NAME": "Pessoa Dev",
+            "GIT_AUTHOR_EMAIL": "dev@exemplo.com",
+            "GIT_COMMITTER_NAME": "Pessoa Dev",
+            "GIT_COMMITTER_EMAIL": "dev@exemplo.com",
+            **(env or {}),
+        }
+        return subprocess.run(
+            ["git", "-C", str(self.path), *args], check=True, capture_output=True, text=True, env=full_env
+        ).stdout
 
     def commit(self, files: dict, message: str, remove=(), **who):
         for name, content in files.items():

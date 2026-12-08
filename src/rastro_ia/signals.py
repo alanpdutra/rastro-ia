@@ -10,12 +10,13 @@ demais e pode prejudicar pessoas.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from fnmatch import fnmatch
 
 ALTA = "alta"
-MEDIA = "media"
+MEDIA = "média"
 BAIXA = "baixa"
+GENERIC = "Genérico"
 
 
 @dataclass(frozen=True)
@@ -30,7 +31,6 @@ class Finding:
     date: str = ""
     path: str = ""
     url: str = ""
-    extra: dict = field(default_factory=dict, compare=False, hash=False)
 
 
 # Linhas de coautoria e assinaturas que as ferramentas acrescentam à mensagem.
@@ -44,7 +44,7 @@ MESSAGE_RULES: list[tuple[str, re.Pattern[str]]] = [
     ("Devin", re.compile(r"co-authored-by:.*devin", re.I)),
     ("Aider", re.compile(r"(co-authored-by:.*aider|^aider: )", re.I | re.M)),
     ("Windsurf", re.compile(r"co-authored-by:.*(windsurf|codeium)", re.I)),
-    ("Genérico", re.compile(r"(generated|written|created) (with|by) (ai|an ai|a llm|chatgpt)", re.I)),
+    (GENERIC, re.compile(r"(generated|written|created) (with|by) (ai|an ai|a llm|chatgpt)", re.I)),
 ]
 
 # Autores e committers que são contas de agentes. As regras olham para o
@@ -99,7 +99,7 @@ def match_message(message: str) -> list[tuple[str, str]]:
         if found:
             line = _line_of(message, found.start())
             hits.append((tool, line))
-    return _unique(hits)
+    return list(dict.fromkeys(hits))
 
 
 def match_identity(name: str, email: str) -> str | None:
@@ -133,11 +133,3 @@ def _line_of(text: str, index: int) -> str:
     start = text.rfind("\n", 0, index) + 1
     end = text.find("\n", index)
     return text[start : end if end != -1 else len(text)].strip()
-
-
-def _unique(items):
-    seen = []
-    for item in items:
-        if item not in seen:
-            seen.append(item)
-    return seen
