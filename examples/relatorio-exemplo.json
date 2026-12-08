@@ -1,0 +1,100 @@
+{
+  "resumo": {
+    "repositorios_varridos": 3,
+    "repositorios_com_rastros": 2,
+    "total_de_rastros": 6,
+    "por_confianca": {
+      "alta": 2,
+      "média": 3,
+      "baixa": 1
+    },
+    "por_sinal": {
+      "arquivo de agente": 2,
+      "nome de branch": 1,
+      "mensagem de commit": 1,
+      "arquivo de agente no histórico": 1,
+      "autor do commit": 1
+    },
+    "por_repositorio": {
+      "api-pagamentos": 4,
+      "portal-web": 2
+    },
+    "sem_rastros": [
+      "servico-notas"
+    ]
+  },
+  "rastros": [
+    {
+      "repo": "api-pagamentos",
+      "signal": "mensagem de commit",
+      "confidence": "alta",
+      "evidence": "Claude: Co-Authored-By: Claude <noreply@anthropic.com>",
+      "ref": "",
+      "commit": "49688c5e49",
+      "author": "Bruno Costa <bruno@exemplo.com>",
+      "date": "2026-03-11T16:45:00-03:00",
+      "path": "",
+      "url": ""
+    },
+    {
+      "repo": "portal-web",
+      "signal": "autor do commit",
+      "confidence": "alta",
+      "evidence": "GitHub Copilot: Copilot <198982749+Copilot@users.noreply.github.com>",
+      "ref": "",
+      "commit": "4558d0c4b1",
+      "author": "Copilot <198982749+Copilot@users.noreply.github.com>",
+      "date": "2026-04-03T15:12:00-03:00",
+      "path": "",
+      "url": ""
+    },
+    {
+      "repo": "api-pagamentos",
+      "signal": "arquivo de agente",
+      "confidence": "média",
+      "evidence": "Claude: CLAUDE.md",
+      "ref": "codex/ajusta-validacao, main",
+      "commit": "",
+      "author": "",
+      "date": "",
+      "path": "CLAUDE.md",
+      "url": ""
+    },
+    {
+      "repo": "api-pagamentos",
+      "signal": "arquivo de agente no histórico",
+      "confidence": "média",
+      "evidence": "Cursor: .cursorrules (adicionado e depois removido)",
+      "ref": "",
+      "commit": "025786a144",
+      "author": "Bruno Costa <bruno@exemplo.com>",
+      "date": "2026-03-05T14:22:00-03:00",
+      "path": ".cursorrules",
+      "url": ""
+    },
+    {
+      "repo": "portal-web",
+      "signal": "arquivo de agente",
+      "confidence": "média",
+      "evidence": "GitHub Copilot: .github/copilot-instructions.md",
+      "ref": "main",
+      "commit": "",
+      "author": "",
+      "date": "",
+      "path": ".github/copilot-instructions.md",
+      "url": ""
+    },
+    {
+      "repo": "api-pagamentos",
+      "signal": "nome de branch",
+      "confidence": "baixa",
+      "evidence": "OpenAI Codex: branch 'codex/ajusta-validacao'",
+      "ref": "codex/ajusta-validacao",
+      "commit": "",
+      "author": "",
+      "date": "",
+      "path": "",
+      "url": ""
+    }
+  ]
+}
